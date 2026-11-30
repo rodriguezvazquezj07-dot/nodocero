@@ -1,5 +1,5 @@
 /* ==========================================
-   Nodocero 2D - Estilos Profesionales Minimalistas (Sin Neón)
+   Nodocero 2D - Estilos de Salas y Multijugador P2P
    ========================================== */
 
 :root {
@@ -13,6 +13,7 @@
     --btn-primary: #f8fafc;
     --btn-primary-text: #0a0b0d;
     --error-color: #ef4444;
+    --success-color: #22c55e;
     --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 }
@@ -39,9 +40,9 @@ body, html {
 }
 
 /* ==========================================
-   Pantalla de Login / Auth (Panel Dividido en 2)
+   Pantallas de Autenticación y Juego (Fijas)
    ========================================== */
-#login-screen {
+#login-screen, #game-dashboard {
     position: absolute;
     top: 0;
     left: 0;
@@ -57,9 +58,13 @@ body, html {
     overflow: hidden;
 }
 
-.auth-card {
+#game-dashboard {
+    z-index: 9;
+}
+
+.auth-card, .dashboard-card {
     width: min(92vw, 720px);
-    height: min(85dvh, 440px);
+    height: min(85dvh, 460px);
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -69,7 +74,12 @@ body, html {
     overflow: hidden;
 }
 
-/* Panel Izquierdo: Branding / Libro */
+.dashboard-card {
+    width: min(92vw, 680px);
+    height: min(90dvh, 480px);
+}
+
+/* Panel Izquierdo */
 .auth-left-pane {
     background: #0e1015;
     border-right: 1px solid var(--border-color);
@@ -107,7 +117,7 @@ body, html {
     max-width: 240px;
 }
 
-/* Panel Derecho: Formulario */
+/* Panel Derecho */
 .auth-right-pane {
     padding: clamp(16px, 3vh, 32px);
     display: flex;
@@ -160,7 +170,7 @@ body, html {
     border-color: var(--border-focus);
 }
 
-.auth-btn {
+.auth-btn, .action-btn {
     width: 100%;
     padding: clamp(8px, 1.5vh, 11px);
     background: var(--btn-primary);
@@ -173,32 +183,29 @@ body, html {
     transition: opacity 0.2s;
 }
 
-.auth-btn:hover {
+.auth-btn:hover, .action-btn:hover {
     opacity: 0.9;
 }
 
-.auth-divider {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: clamp(0.65rem, 1vw, 0.75rem);
-    margin: 2px 0;
+.secondary-btn {
+    background: var(--bg-surface-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
 }
 
-.auth-divider::before,
-.auth-divider::after {
-    content: '';
-    flex: 1;
-    border-bottom: 1px solid var(--border-color);
+.secondary-btn:hover {
+    border-color: var(--text-muted);
 }
 
-.auth-divider::before {
-    margin-right: 8px;
+.danger-btn {
+    background: transparent;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
 }
 
-.auth-divider::after {
-    margin-left: 8px;
+.danger-btn:hover {
+    background: var(--error-color);
+    color: var(--text-main);
 }
 
 .google-btn {
@@ -227,6 +234,30 @@ body, html {
     height: clamp(14px, 2vh, 16px);
 }
 
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    margin: 2px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.auth-divider::before {
+    margin-right: 8px;
+}
+
+.auth-divider::after {
+    margin-left: 8px;
+}
+
 .toggle-auth {
     background: transparent;
     border: none;
@@ -250,72 +281,64 @@ body, html {
 }
 
 /* ==========================================
-   Panel de Juego (Post-login)
+   Secciones de Salas Multijugador
    ========================================== */
-#game-dashboard {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
+.room-view {
     display: none;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: var(--bg-primary);
-    z-index: 9;
-    padding: 20px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.dashboard-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: clamp(20px, 3vh, 32px);
-    width: min(90vw, 380px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
-}
-
-.dashboard-title {
-    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-    font-weight: 600;
-    color: var(--text-main);
-}
-
-.user-email-badge {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
-    color: var(--text-muted);
-    word-break: break-all;
-    max-width: 100%;
-}
-
-.logout-btn {
-    background: transparent;
-    color: var(--error-color);
-    border: 1px solid var(--error-color);
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: clamp(0.8rem, 1.3vw, 0.9rem);
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+    justify-content: space-between;
+    height: 100%;
     width: 100%;
 }
 
-.logout-btn:hover {
-    background: var(--error-color);
+.room-view.active {
+    display: flex;
+}
+
+.room-id-badge {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem);
     color: var(--text-main);
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.players-list {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    max-height: 160px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.player-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    padding: 6px 8px;
+    background: var(--bg-surface);
+    border-radius: 4px;
+}
+
+.player-item span.host-tag {
+    background: #1e3a8a;
+    color: #93c5fd;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
 }
 
 /* ==========================================
@@ -362,9 +385,9 @@ body, html {
 }
 
 /* ==========================================
-   Modal de Configuración
+   Modal de Configuración y Orientación
    ========================================== */
-#settings-modal {
+#settings-modal, #orientation-overlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -378,6 +401,14 @@ body, html {
     align-items: center;
     z-index: 100;
     overflow: hidden;
+}
+
+#orientation-overlay {
+    background-color: var(--bg-primary);
+    z-index: 9999;
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
 }
 
 .settings-content {
@@ -420,27 +451,6 @@ body, html {
     border-radius: 6px;
     font-weight: 600;
     cursor: pointer;
-}
-
-/* ==========================================
-   Overlay de Orientación Vertical
-   ========================================== */
-#orientation-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    background-color: var(--bg-primary);
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    padding: 24px;
-    text-align: center;
-    overflow: hidden;
 }
 
 .rotate-svg-icon {

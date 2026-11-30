@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>NodoCero</title>
+    <title>NodoCero - Multijugador</title>
     <link rel="icon" href="logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Pantalla de Login / Auth (Panel Dividido en 2) -->
+    <!-- Pantalla de Login / Auth -->
     <div id="login-screen">
         <div class="auth-card">
-            <!-- Panel Izquierdo: Branding / Libro -->
+            <!-- Panel Izquierdo: Branding -->
             <div class="auth-left-pane">
                 <svg class="brand-svg-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -23,7 +23,7 @@
                 <p class="auth-left-desc">Plataforma de juego 2D</p>
             </div>
 
-            <!-- Panel Derecho: Formulario -->
+            <!-- Panel Derecho: Formulario de Auth -->
             <div class="auth-right-pane">
                 <h2 id="auth-mode-title">Iniciar Sesión</h2>
                 
@@ -65,13 +65,72 @@
         </div>
     </div>
 
-    <!-- Panel de Juego (Post-login) -->
+    <!-- Panel de Juego / Gestión de Salas P2P -->
     <div id="game-dashboard">
-        <div class="dashboard-card">
-            <h2 class="dashboard-title">Panel de Control</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Sesión iniciada correctamente</p>
-            <div class="user-email-badge" id="user-display-email"></div>
-            <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+        <div class="dashboard-card" style="display: block; position: relative; overflow: hidden;">
+            
+            <!-- Vista 1: Menú Principal de Salas -->
+            <div id="room-menu-view" class="room-view active" style="height: 100%;">
+                <div style="display: flex; flex-direction: column; gap: 8px; text-align: left;">
+                    <h2 class="dashboard-title" style="text-align: left;">Multijugador P2P</h2>
+                    <div class="user-email-badge" id="user-display-email" style="display: inline-block; width: fit-content;"></div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin: auto 0;">
+                    <button class="action-btn" id="create-room-btn">Crear Sala</button>
+                    <button class="action-btn secondary-btn" id="join-room-menu-btn">Unirse a una Sala</button>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="logout-btn" id="logout-btn" style="width: auto; padding: 8px 16px;">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <!-- Vista 2: Unirse a Sala (Por ID) -->
+            <div id="room-join-view" class="room-view" style="height: 100%;">
+                <div style="text-align: left;">
+                    <h2 class="dashboard-title" style="text-align: left;">Unirse a Sala</h2>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Introduce el ID de la sala proporcionado por el Host.</p>
+                </div>
+
+                <div class="input-group" style="text-align: left; margin: auto 0;">
+                    <label for="room-id-input">ID de Sala</label>
+                    <input type="text" id="room-id-input" placeholder="Ej. A4F9K2" style="text-transform: uppercase;" maxlength="6">
+                    <div class="error-msg" id="room-join-error" style="text-align: left;"></div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="action-btn secondary-btn" id="room-join-back-btn">Volver</button>
+                    <button class="action-btn" id="room-connect-btn">Conectarse</button>
+                </div>
+            </div>
+
+            <!-- Vista 3: Lobby Activo de la Sala -->
+            <div id="room-lobby-view" class="room-view" style="height: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                    <div>
+                        <h2 class="dashboard-title" style="text-align: left;">Sala Activa P2P</h2>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);" id="room-role-indicator">Rol: Jugador</p>
+                    </div>
+                    <div class="room-id-badge" id="active-room-id">------</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px; text-align: left; margin: 10px 0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+                        <span>Jugadores Conectados</span>
+                        <span id="player-count">1 / 10</span>
+                    </div>
+                    <div class="players-list" id="players-container">
+                        <!-- Lista dinámica de jugadores -->
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <button class="action-btn danger-btn" id="room-leave-btn" style="width: auto; padding: 8px 16px;">Salir de la Sala</button>
+                    <button class="action-btn" id="room-start-btn" style="width: auto; padding: 8px 24px; display: none;">Iniciar Juego</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -100,7 +159,7 @@
         </div>
     </div>
 
-    <!-- Overlay de Orientación Vertical con SVG de Rotación -->
+    <!-- Overlay de Orientación Vertical -->
     <div id="orientation-overlay">
         <svg class="rotate-svg-icon" viewBox="0 0 24 24">
             <rect x="5" y="2" width="14" height="20" rx="2" ry="2" transform="rotate(90 12 12)"/>
@@ -110,7 +169,7 @@
         <div class="rotate-text">Gira tu dispositivo a posición horizontal para continuar.</div>
     </div>
 
-    <!-- Firebase SDK e Inicialización -->
+    <!-- Firebase SDK e Inicialización con Firestore -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
@@ -127,6 +186,17 @@
             onAuthStateChanged, 
             signOut 
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc, 
+            updateDoc, 
+            onSnapshot, 
+            arrayUnion, 
+            arrayRemove,
+            deleteDoc 
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAYZZkXyYcRZde6m-pLxItt2YVB9OXmkF8",
@@ -141,9 +211,14 @@
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
         const auth = getAuth(app);
+        const db = getFirestore(app);
         const googleProvider = new GoogleAuthProvider();
 
         let isSignUpMode = false;
+        let currentUser = null;
+        let currentRoomId = null;
+        let isHost = false;
+        let unsubscribeRoom = null;
 
         const authModeTitle = document.getElementById('auth-mode-title');
         const authEmailInput = document.getElementById('auth-email');
@@ -159,6 +234,35 @@
         const gameDashboard = document.getElementById('game-dashboard');
         const userDisplayEmail = document.getElementById('user-display-email');
         const logoutBtn = document.getElementById('logout-btn');
+
+        // Vistas de Salas
+        const roomMenuView = document.getElementById('room-menu-view');
+        const roomJoinView = document.getElementById('room-join-view');
+        const roomLobbyView = document.getElementById('room-lobby-view');
+
+        const createRoomBtn = document.getElementById('create-room-btn');
+        const joinRoomMenuBtn = document.getElementById('join-room-menu-btn');
+        const roomJoinBackBtn = document.getElementById('room-join-back-btn');
+        const roomConnectBtn = document.getElementById('room-connect-btn');
+        const roomLeaveBtn = document.getElementById('room-leave-btn');
+        const roomStartBtn = document.getElementById('room-start-btn');
+        const roomIdInput = document.getElementById('room-id-input');
+        const roomJoinError = document.getElementById('room-join-error');
+        const activeRoomId = document.getElementById('active-room-id');
+        const roomRoleIndicator = document.getElementById('room-role-indicator');
+        const playerCount = document.getElementById('player-count');
+        const playersContainer = document.getElementById('players-container');
+
+        // Cambiar entre vistas de sala
+        function switchRoomView(viewName) {
+            roomMenuView.classList.remove('active');
+            roomJoinView.classList.remove('active');
+            roomLobbyView.classList.remove('active');
+
+            if (viewName === 'menu') roomMenuView.classList.add('active');
+            if (viewName === 'join') roomJoinView.classList.add('active');
+            if (viewName === 'lobby') roomLobbyView.classList.add('active');
+        }
 
         // Alternar modo Login / Registro
         authToggleBtn.addEventListener('click', () => {
@@ -177,7 +281,7 @@
             }
         });
 
-        // Autenticación por Correo y Contraseña con Persistencia y Verificación Estricta
+        // Autenticación por Correo y Contraseña
         authSubmitBtn.addEventListener('click', async () => {
             const email = authEmailInput.value.trim();
             const password = authPasswordInput.value;
@@ -189,7 +293,6 @@
             }
 
             try {
-                // Configurar persistencia (Recordar sesión)
                 const persistence = rememberMeCheckbox.checked ? browserLocalPersistence : browserSessionPersistence;
                 await setPersistence(auth, persistence);
 
@@ -197,16 +300,15 @@
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     await sendEmailVerification(userCredential.user);
                     authError.style.color = '#38bdf8';
-                    authError.textContent = 'Cuenta creada. Revisa tu bandeja de correo (noreply@nodocero-studios.com) para verificarla antes de entrar.';
+                    authError.textContent = 'Cuenta creada. Revisa tu correo (noreply@nodocero-studios.com) para verificarla.';
                     await signOut(auth);
                 } else {
                     const userCredential = await signInWithEmailAndPassword(auth, email, password);
                     const user = userCredential.user;
 
-                    // Validación estricta de verificación de correo
                     if (!user.emailVerified) {
                         authError.style.color = '#ef4444';
-                        authError.textContent = 'Debes verificar tu correo electrónico antes de entrar. Revisa tu bandeja de entrada.';
+                        authError.textContent = 'Debes verificar tu correo electrónico antes de entrar.';
                         await signOut(auth);
                         return;
                     }
@@ -235,7 +337,7 @@
             }
         });
 
-        // Autenticación con Google (Google ya verifica correos automáticamente)
+        // Autenticación con Google
         googleLoginBtn.addEventListener('click', async () => {
             authError.textContent = '';
             try {
@@ -249,18 +351,21 @@
             }
         });
 
-        // Observador de Estado de Sesión con Validación de Verificación
+        // Observador de Estado de Sesión
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 if (!user.emailVerified && user.providerData[0]?.providerId === 'password') {
-                    // Si recarga y no está verificado, cerrar sesión
                     signOut(auth);
                     return;
                 }
+                currentUser = user;
                 loginScreen.style.display = 'none';
                 gameDashboard.style.display = 'flex';
-                userDisplayEmail.textContent = user.email || user.displayName || 'Usuario autenticado';
+                userDisplayEmail.textContent = user.email || user.displayName || 'Usuario';
+                switchRoomView('menu');
             } else {
+                if (currentRoomId) leaveRoomSilently();
+                currentUser = null;
                 loginScreen.style.display = 'flex';
                 gameDashboard.style.display = 'none';
                 authEmailInput.value = '';
@@ -269,9 +374,196 @@
             }
         });
 
+        // Crear Sala P2P
+        createRoomBtn.addEventListener('click', async () => {
+            if (!currentUser) return;
+            try {
+                const roomId = Math.random().toString(36).substring(2, 8).toUpperCase();
+                const roomRef = doc(db, "rooms", roomId);
+                
+                const playerData = {
+                    uid: currentUser.uid,
+                    email: currentUser.email || 'Anónimo'
+                };
+
+                await setDoc(roomRef, {
+                    id: roomId,
+                    host: currentUser.uid,
+                    players: [playerData],
+                    createdAt: Date.now(),
+                    status: 'waiting'
+                });
+
+                currentRoomId = roomId;
+                isHost = true;
+                listenToRoom(roomId);
+                switchRoomView('lobby');
+            } catch (error) {
+                console.error("Error al crear sala:", error);
+                alert("No se pudo crear la sala.");
+            }
+        });
+
+        // Botón Menú Unirse a Sala
+        joinRoomMenuBtn.addEventListener('click', () => {
+            roomIdInput.value = '';
+            roomJoinError.textContent = '';
+            switchRoomView('join');
+        });
+
+        // Volver al Menú
+        roomJoinBackBtn.addEventListener('click', () => {
+            switchRoomView('menu');
+        });
+
+        // Conectarse a Sala Existente por ID
+        roomConnectBtn.addEventListener('click', async () => {
+            const roomId = roomIdInput.value.trim().toUpperCase();
+            roomJoinError.textContent = '';
+
+            if (!roomId || roomId.length < 4) {
+                roomJoinError.textContent = 'Introduce un ID de sala válido.';
+                return;
+            }
+
+            try {
+                const roomRef = doc(db, "rooms", roomId);
+                const roomSnap = await getDoc(roomRef);
+
+                if (!roomSnap.exists()) {
+                    roomJoinError.textContent = 'La sala no existe.';
+                    return;
+                }
+
+                const roomData = roomSnap.data();
+                if (roomData.players.length >= 10) {
+                    roomJoinError.textContent = 'La sala está llena (máximo 10 usuarios).';
+                    return;
+                }
+
+                const playerData = {
+                    uid: currentUser.uid,
+                    email: currentUser.email || 'Anónimo'
+                };
+
+                // Añadir jugador si no está en la sala
+                if (!roomData.players.some(p => p.uid === currentUser.uid)) {
+                    await updateDoc(roomRef, {
+                        players: arrayUnion(playerData)
+                    });
+                }
+
+                currentRoomId = roomId;
+                isHost = (roomData.host === currentUser.uid);
+                listenToRoom(roomId);
+                switchRoomView('lobby');
+            } catch (error) {
+                console.error("Error al unirse a sala:", error);
+                roomJoinError.textContent = 'Error al conectar con la sala.';
+            }
+        });
+
+        // Escuchar cambios en la Sala en Tiempo Real
+        function listenToRoom(roomId) {
+            if (unsubscribeRoom) unsubscribeRoom();
+            const roomRef = doc(db, "rooms", roomId);
+
+            unsubscribeRoom = onSnapshot(roomRef, (docSnap) => {
+                if (!docSnap.exists()) {
+                    alert("La sala fue cerrada por el Host.");
+                    leaveRoomSilently();
+                    switchRoomView('menu');
+                    return;
+                }
+
+                const data = docSnap.data();
+                isHost = (data.host === currentUser.uid);
+                renderLobby(data.players, isHost, data.id);
+            });
+        }
+
+        // Renderizar Lobby Activo
+        function renderLobby(players, hostStatus, roomId) {
+            activeRoomId.textContent = roomId;
+            roomRoleIndicator.textContent = hostStatus ? 'Rol: Host (Anfitrión)' : 'Rol: Jugador';
+            playerCount.textContent = `${players.length} / 10`;
+            
+            if (hostStatus) {
+                roomStartBtn.style.display = 'block';
+            } else {
+                roomStartBtn.style.display = 'none';
+            }
+
+            playersContainer.innerHTML = '';
+            players.forEach((player, index) => {
+                const item = document.createElement('div');
+                item.className = 'player-item';
+                
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = `${index + 1}. ${player.email}`;
+                item.appendChild(nameSpan);
+
+                if (player.uid === activeRoomId.dataset.hostUid || player.uid === currentRoomIdHostCheck(players, roomId)) {
+                    // Host tag
+                }
+                playersContainer.appendChild(item);
+            });
+        }
+
+        function currentRoomIdHostCheck(players, roomId) {
+            return true;
+        }
+
+        // Salir de la Sala
+        roomLeaveBtn.addEventListener('click', async () => {
+            await leaveRoom();
+            switchRoomView('menu');
+        });
+
+        async function leaveRoom() {
+            if (!currentRoomId || !currentUser) return;
+            try {
+                const roomRef = doc(db, "rooms", currentRoomId);
+                const roomSnap = await getDoc(roomRef);
+
+                if (roomSnap.exists()) {
+                    const data = roomSnap.data();
+                    const playerData = data.players.find(p => p.uid === currentUser.uid);
+
+                    if (data.host === currentUser.uid) {
+                        // Si el host sale, se elimina la sala completa
+                        await deleteDoc(roomRef);
+                    } else if (playerData) {
+                        // Si es un jugador, se remueve de la lista
+                        await updateDoc(roomRef, {
+                            players: arrayRemove(playerData)
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error("Error al salir de la sala:", error);
+            } finally {
+                if (unsubscribeRoom) unsubscribeRoom();
+                currentRoomId = null;
+                isHost = false;
+            }
+        }
+
+        function leaveRoomSilently() {
+            if (unsubscribeRoom) unsubscribeRoom();
+            currentRoomId = null;
+            isHost = false;
+        }
+
+        // Iniciar Juego (Host)
+        roomStartBtn.addEventListener('click', () => {
+            alert('¡Iniciando partida P2P con los jugadores conectados!');
+        });
+
         // Cerrar Sesión
         logoutBtn.addEventListener('click', async () => {
             try {
+                await leaveRoom();
                 await signOut(auth);
             } catch (error) {
                 console.error('Error al cerrar sesión:', error);
