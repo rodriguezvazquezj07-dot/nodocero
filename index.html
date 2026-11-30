@@ -2,26 +2,28 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NodoCero - Pantalla de Bienvenida</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NodoCero - Login</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: monospace, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body, html {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #0a0a12;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f0f13;
             color: #ffffff;
+            font-size: 14px;
         }
 
-        /* Pantalla de Bienvenida */
-        #welcome-screen {
+        /* Contenedor Principal / Login Screen */
+        #login-screen {
             position: absolute;
             top: 0;
             left: 0;
@@ -31,65 +33,209 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a12 100%);
+            background-color: #0f0f13;
             z-index: 10;
+            padding: 10px;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 320px;
+            background: #1a1a22;
+            border: 2px solid #333344;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .auth-container h2 {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #00ffcc;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            color: #aaaaaa;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: #0f0f13;
+            border: 1px solid #444455;
+            color: #ffffff;
+            font-size: 1rem;
+            border-radius: 0;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #00ffcc;
+        }
+
+        .auth-btn {
+            background: #00ffcc;
+            color: #0f0f13;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .auth-btn:active {
+            background: #00cca3;
+        }
+
+        .toggle-auth {
+            background: transparent;
+            border: none;
+            color: #8888aa;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: underline;
+            margin-top: 4px;
+        }
+
+        .error-msg {
+            color: #ff4466;
+            font-size: 0.8rem;
+            text-align: center;
+            min-height: 16px;
+        }
+
+        /* Panel de Juego (Oculto hasta iniciar sesión) */
+        #game-dashboard {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #0f0f13;
+            z-index: 9;
             padding: 20px;
             text-align: center;
         }
 
-        .game-title {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 900;
-            letter-spacing: 4px;
+        .dashboard-title {
+            font-size: 1.5rem;
             color: #00ffcc;
-            text-shadow: 0 0 20px rgba(0, 255, 204, 0.6), 0 0 40px rgba(0, 255, 204, 0.2);
             margin-bottom: 10px;
-            animation: pulse-title 3s infinite ease-in-out;
         }
 
-        .game-subtitle {
-            font-size: clamp(1rem, 2vw, 1.5rem);
-            color: #a0a0c0;
-            letter-spacing: 2px;
-            margin-bottom: 40px;
-            text-transform: uppercase;
-        }
-
-        .start-btn {
-            background: transparent;
-            color: #00ffcc;
-            border: 2px solid #00ffcc;
-            padding: 15px 40px;
-            font-size: 1.2rem;
+        .logout-btn {
+            background: #ff4466;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
             font-weight: bold;
-            letter-spacing: 2px;
             cursor: pointer;
-            border-radius: 4px;
-            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
+            margin-top: 15px;
         }
 
-        .start-btn:hover, .start-btn:active {
-            background: #00ffcc;
-            color: #0a0a12;
-            box-shadow: 0 0 30px rgba(0, 255, 204, 0.8);
-            transform: scale(1.05);
+        /* Versión en esquina inferior izquierda */
+        .version-label {
+            position: fixed;
+            bottom: 8px;
+            left: 10px;
+            font-size: 0.75rem;
+            color: #666688;
+            z-index: 20;
+            pointer-events: none;
         }
 
-        @keyframes pulse-title {
-            0%, 100% { transform: scale(1); text-shadow: 0 0 20px rgba(0, 255, 204, 0.6); }
-            50% { transform: scale(1.02); text-shadow: 0 0 35px rgba(0, 255, 204, 0.9); }
+        /* Botón de Configuración en esquina inferior derecha */
+        .settings-btn {
+            position: fixed;
+            bottom: 8px;
+            right: 10px;
+            background: #222233;
+            color: #ffffff;
+            border: 1px solid #444455;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            z-index: 20;
         }
 
-        /* Overlay de Rotación (Obligatorio en Vertical) */
+        .settings-btn:active {
+            background: #333344;
+        }
+
+        /* Modal de Configuración */
+        #settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .settings-content {
+            background: #1a1a22;
+            border: 2px solid #333344;
+            padding: 20px;
+            width: 90%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .settings-content h3 {
+            color: #00ffcc;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .close-settings {
+            background: #444455;
+            color: #fff;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Overlay de Orientación Vertical (Sin animaciones) */
         #orientation-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #05050a;
+            background-color: #0f0f13;
             display: none;
             flex-direction: column;
             justify-content: center;
@@ -99,45 +245,20 @@
             text-align: center;
         }
 
-        .rotate-icon {
-            width: 80px;
-            height: 80px;
-            border: 4px solid #ff3366;
-            border-radius: 12px;
-            position: relative;
-            animation: rotate-phone 2s infinite ease-in-out;
-            margin-bottom: 30px;
+        .rotate-box {
+            width: 60px;
+            height: 90px;
+            border: 3px solid #ff4466;
+            margin-bottom: 20px;
         }
 
-        .rotate-icon::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 20px;
-            height: 20px;
-            border-top: 4px solid #ff3366;
-            border-right: 4px solid #ff3366;
-            transform: translate(-50%, -50%) rotate(45deg);
-        }
-
-        .rotate-message {
-            font-size: 1.5rem;
-            color: #ff3366;
-            font-weight: bold;
-            letter-spacing: 1px;
-            max-width: 300px;
+        .rotate-text {
+            font-size: 1rem;
+            color: #ff4466;
+            max-width: 280px;
             line-height: 1.4;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.4);
         }
 
-        @keyframes rotate-phone {
-            0% { transform: rotate(0deg); }
-            50% { transform: rotate(90deg); }
-            100% { transform: rotate(0deg); }
-        }
-
-        /* Mostrar overlay cuando esté en vertical */
         @media screen and (orientation: portrait) {
             #orientation-overlay {
                 display: flex;
@@ -147,21 +268,188 @@
 </head>
 <body>
 
-    <!-- Pantalla de Bienvenida -->
-    <div id="welcome-screen">
+    <!-- Pantalla de Login / Auth -->
+    <div id="login-screen">
         <h1 class="game-title">NODOCERO</h1>
-        <p class="game-subtitle">Inicia tu aventura 2D</p>
-        <button class="start-btn" id="start-btn">Jugar</button>
+        <div class="auth-container">
+            <h2 id="auth-mode-title">Iniciar Sesión</h2>
+            <div class="input-group">
+                <label for="auth-email">Correo Electrónico</label>
+                <input type="email" id="auth-email" placeholder="usuario@correo.com" autocomplete="email">
+            </div>
+            <div class="input-group">
+                <label for="auth-password">Contraseña</label>
+                <input type="password" id="auth-password" placeholder="********" autocomplete="current-password">
+            </div>
+            <div class="error-msg" id="auth-error"></div>
+            <button class="auth-btn" id="auth-submit-btn">Entrar</button>
+            <button class="toggle-auth" id="auth-toggle-btn">¿No tienes cuenta? Crear cuenta</button>
+        </div>
+    </div>
+
+    <!-- Panel de Juego (Post-login) -->
+    <div id="game-dashboard">
+        <h2 class="dashboard-title">Bienvenido a NodoCero</h2>
+        <p id="user-display-email" style="color: #aaa; font-size: 0.9rem;"></p>
+        <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+    </div>
+
+    <!-- Elementos Fijos: Versión y Configuración -->
+    <div class="version-label">v1.0.0</div>
+    <button class="settings-btn" id="settings-open-btn">Config</button>
+
+    <!-- Modal de Configuración -->
+    <div id="settings-modal">
+        <div class="settings-content">
+            <h3>Configuración</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+                <span>Audio</span>
+                <input type="checkbox" id="setting-audio" checked>
+            </div>
+            <button class="close-settings" id="settings-close-btn">Cerrar</button>
+        </div>
     </div>
 
     <!-- Overlay de Orientación Vertical -->
     <div id="orientation-overlay">
-        <div class="rotate-icon"></div>
-        <div class="rotate-message">Por favor, gira tu dispositivo a posición horizontal para jugar.</div>
+        <div class="rotate-box"></div>
+        <div class="rotate-text">Gira tu dispositivo a posición horizontal para jugar.</div>
     </div>
 
-    <script>
-        // Verificación adicional por JavaScript por compatibilidad con navegadores móviles
+    <!-- Firebase SDK e Inicialización -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            createUserWithEmailAndPassword, 
+            onAuthStateChanged, 
+            signOut 
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAYZZkXyYcRZde6m-pLxItt2YVB9OXmkF8",
+            authDomain: "nodocero-c34ea.firebaseapp.com",
+            projectId: "nodocero-c34ea",
+            storageBucket: "nodocero-c34ea.firebasestorage.app",
+            messagingSenderId: "182877414987",
+            appId: "1:182877414987:web:cdcd37135895de4a178fce",
+            measurementId: "G-C5R7TR4V7G"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+
+        // Control de Estado de Auth UI
+        let isSignUpMode = false;
+
+        const authModeTitle = document.getElementById('auth-mode-title');
+        const authEmailInput = document.getElementById('auth-email');
+        const authPasswordInput = document.getElementById('auth-password');
+        const authSubmitBtn = document.getElementById('auth-submit-btn');
+        const authToggleBtn = document.getElementById('auth-toggle-btn');
+        const authError = document.getElementById('auth-error');
+
+        const loginScreen = document.getElementById('login-screen');
+        const gameDashboard = document.getElementById('game-dashboard');
+        const userDisplayEmail = document.getElementById('user-display-email');
+        const logoutBtn = document.getElementById('logout-btn');
+
+        // Alternar entre Iniciar Sesión y Crear Cuenta
+        authToggleBtn.addEventListener('click', () => {
+            isSignUpMode = !isSignUpMode;
+            authError.textContent = '';
+            if (isSignUpMode) {
+                authModeTitle.textContent = 'Crear Cuenta';
+                authSubmitBtn.textContent = 'Registrarse';
+                authToggleBtn.textContent = '¿Ya tienes cuenta? Iniciar Sesión';
+            } else {
+                authModeTitle.textContent = 'Iniciar Sesión';
+                authSubmitBtn.textContent = 'Entrar';
+                authToggleBtn.textContent = '¿No tienes cuenta? Crear cuenta';
+            }
+        });
+
+        // Manejo de Autenticación con Firebase
+        authSubmitBtn.addEventListener('click', async () => {
+            const email = authEmailInput.value.trim();
+            const password = authPasswordInput.value;
+            authError.textContent = '';
+
+            if (!email || !password) {
+                authError.textContent = 'Completa todos los campos.';
+                return;
+            }
+
+            try {
+                if (isSignUpMode) {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                }
+            } catch (error) {
+                switch (error.code) {
+                    case 'auth/invalid-email':
+                        authError.textContent = 'Correo electrónico inválido.';
+                        break;
+                    case 'auth/user-not-found':
+                    case 'auth/wrong-password':
+                    case 'auth/invalid-credential':
+                        authError.textContent = 'Credenciales incorrectas.';
+                        break;
+                    case 'auth/email-already-in-use':
+                        authError.textContent = 'El correo ya está registrado.';
+                        break;
+                    case 'auth/weak-password':
+                        authError.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+                        break;
+                    default:
+                        authError.textContent = error.message;
+                        break;
+                }
+            }
+        });
+
+        // Observador de Estado de Sesión
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginScreen.style.display = 'none';
+                gameDashboard.style.display = 'flex';
+                userDisplayEmail.textContent = user.email;
+            } else {
+                loginScreen.style.display = 'flex';
+                gameDashboard.style.display = 'none';
+                authEmailInput.value = '';
+                authPasswordInput.value = '';
+                authError.textContent = '';
+            }
+        });
+
+        // Cerrar Sesión
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+            }
+        });
+
+        // Control Modal Configuración
+        const settingsOpenBtn = document.getElementById('settings-open-btn');
+        const settingsCloseBtn = document.getElementById('settings-close-btn');
+        const settingsModal = document.getElementById('settings-modal');
+
+        settingsOpenBtn.addEventListener('click', () => {
+            settingsModal.style.display = 'flex';
+        });
+
+        settingsCloseBtn.addEventListener('click', () => {
+            settingsModal.style.display = 'none';
+        });
+
+        // Verificación de Orientación
         function checkOrientation() {
             const overlay = document.getElementById('orientation-overlay');
             if (window.innerHeight > window.innerWidth) {
@@ -174,11 +462,6 @@
         window.addEventListener('resize', checkOrientation);
         window.addEventListener('orientationchange', checkOrientation);
         window.addEventListener('DOMContentLoaded', checkOrientation);
-
-        // Acción del botón de bienvenida (por ahora solo un log / feedback visual)
-        document.getElementById('start-btn').addEventListener('click', () => {
-            alert('¡Pantalla de Bienvenida lista! (El juego principal se añadirá próximamente)');
-        });
     </script>
 </body>
 </html>
