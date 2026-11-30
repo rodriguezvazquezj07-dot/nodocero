@@ -110,6 +110,7 @@
             createUserWithEmailAndPassword, 
             signInWithPopup,
             GoogleAuthProvider,
+            sendEmailVerification,
             onAuthStateChanged, 
             signOut 
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -172,7 +173,11 @@
 
             try {
                 if (isSignUpMode) {
-                    await createUserWithEmailAndPassword(auth, email, password);
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    await sendEmailVerification(userCredential.user);
+                    authError.style.color = '#4ade80';
+                    authError.textContent = 'Cuenta creada. Se ha enviado un correo de verificación a tu bandeja.';
+                    await signOut(auth);
                 } else {
                     await signInWithEmailAndPassword(auth, email, password);
                 }
