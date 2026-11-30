@@ -14,7 +14,11 @@
         <div class="auth-card">
             <!-- Panel Izquierdo: Branding / Libro -->
             <div class="auth-left-pane">
-                <img src="logo.png" alt="NodoCero Logo" class="brand-svg-logo">
+                <svg class="brand-svg-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
                 <h1 class="game-title">NODO<span>CERO</span></h1>
                 <p class="auth-left-desc">Plataforma de juego 2D</p>
             </div>
@@ -32,6 +36,11 @@
                     <div class="input-group">
                         <label for="auth-password">Contraseña</label>
                         <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+
+                    <div class="settings-option" id="remember-me-container" style="font-size: 0.75rem; margin-top: 2px;">
+                        <span style="color: var(--text-muted);">Recordar sesión</span>
+                        <input type="checkbox" id="remember-me-checkbox" checked>
                     </div>
                 </div>
 
@@ -59,7 +68,8 @@
     <!-- Panel de Juego (Post-login) -->
     <div id="game-dashboard">
         <div class="dashboard-card">
-            <h2 class="dashboard-title">NodoCero Conectado</h2>
+            <h2 class="dashboard-title">Panel de Control</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Sesión iniciada correctamente</p>
             <div class="user-email-badge" id="user-display-email"></div>
             <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
         </div>
@@ -110,6 +120,9 @@
             createUserWithEmailAndPassword, 
             signInWithPopup,
             GoogleAuthProvider,
+            setPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence,
             sendEmailVerification,
             onAuthStateChanged, 
             signOut 
@@ -135,6 +148,8 @@
         const authModeTitle = document.getElementById('auth-mode-title');
         const authEmailInput = document.getElementById('auth-email');
         const authPasswordInput = document.getElementById('auth-password');
+        const rememberMeContainer = document.getElementById('remember-me-container');
+        const rememberMeCheckbox = document.getElementById('remember-me-checkbox');
         const authSubmitBtn = document.getElementById('auth-submit-btn');
         const googleLoginBtn = document.getElementById('google-login-btn');
         const authToggleBtn = document.getElementById('auth-toggle-btn');
@@ -153,14 +168,16 @@
                 authModeTitle.textContent = 'Crear Cuenta';
                 authSubmitBtn.textContent = 'Registrarse';
                 authToggleBtn.textContent = '¿Ya tienes cuenta? Iniciar Sesión';
+                rememberMeContainer.style.display = 'none';
             } else {
                 authModeTitle.textContent = 'Iniciar Sesión';
                 authSubmitBtn.textContent = 'Entrar';
                 authToggleBtn.textContent = '¿No tienes cuenta? Crear cuenta';
+                rememberMeContainer.style.display = 'flex';
             }
         });
 
-        // Autenticación por Correo y Contraseña
+        // Autenticación por Correo y Contraseña con Persistencia y Verificación Estricta
         authSubmitBtn.addEventListener('click', async () => {
             const email = authEmailInput.value.trim();
             const password = authPasswordInput.value;
@@ -172,16 +189,30 @@
             }
 
             try {
+                // Configurar persistencia (Recordar sesión)
+                const persistence = rememberMeCheckbox.checked ? browserLocalPersistence : browserSessionPersistence;
+                await setPersistence(auth, persistence);
+
                 if (isSignUpMode) {
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     await sendEmailVerification(userCredential.user);
-                    authError.style.color = '#4ade80';
-                    authError.textContent = 'Cuenta creada. Se ha enviado un correo de verificación a tu bandeja.';
+                    authError.style.color = '#38bdf8';
+                    authError.textContent = 'Cuenta creada. Revisa tu bandeja de correo (noreply@nodocero-studios.com) para verificarla antes de entrar.';
                     await signOut(auth);
                 } else {
-                    await signInWithEmailAndPassword(auth, email, password);
+                    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+
+                    // Validación estricta de verificación de correo
+                    if (!user.emailVerified) {
+                        authError.style.color = '#ef4444';
+                        authError.textContent = 'Debes verificar tu correo electrónico antes de entrar. Revisa tu bandeja de entrada.';
+                        await signOut(auth);
+                        return;
+                    }
                 }
             } catch (error) {
+                authError.style.color = '#ef4444';
                 switch (error.code) {
                     case 'auth/invalid-email':
                         authError.textContent = 'Correo electrónico inválido.';
@@ -204,21 +235,28 @@
             }
         });
 
-        // Autenticación con Google
+        // Autenticación con Google (Google ya verifica correos automáticamente)
         googleLoginBtn.addEventListener('click', async () => {
             authError.textContent = '';
             try {
+                await setPersistence(auth, browserLocalPersistence);
                 await signInWithPopup(auth, googleProvider);
             } catch (error) {
                 if (error.code !== 'auth/popup-closed-by-user') {
+                    authError.style.color = '#ef4444';
                     authError.textContent = error.message;
                 }
             }
         });
 
-        // Observador de Estado de Sesión
+        // Observador de Estado de Sesión con Validación de Verificación
         onAuthStateChanged(auth, (user) => {
             if (user) {
+                if (!user.emailVerified && user.providerData[0]?.providerId === 'password') {
+                    // Si recarga y no está verificado, cerrar sesión
+                    signOut(auth);
+                    return;
+                }
                 loginScreen.style.display = 'none';
                 gameDashboard.style.display = 'flex';
                 userDisplayEmail.textContent = user.email || user.displayName || 'Usuario autenticado';
