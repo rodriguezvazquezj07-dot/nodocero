@@ -113,6 +113,7 @@ body, html {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: clamp(6px, 1vh, 10px);
     overflow: hidden;
 }
 
@@ -174,6 +175,30 @@ body, html {
 
 .auth-btn:hover {
     opacity: 0.9;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    margin: 2px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.auth-divider::before {
+    margin-right: 8px;
+}
+
+.auth-divider::after {
+    margin-left: 8px;
 }
 
 .google-btn {
