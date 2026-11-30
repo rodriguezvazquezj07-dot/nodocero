@@ -3,53 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>NodoCero - Acceso</title>
+    <title>NodoCero</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Pantalla de Login / Auth -->
+    <!-- Pantalla de Login / Auth (Panel Dividido en 2) -->
     <div id="login-screen">
-        <div class="game-brand">
-            <!-- Logotipo SVG Avanzado de NodoCero -->
-            <svg class="brand-svg-logo" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-            <h1 class="game-title">NODO<span>CERO</span></h1>
-        </div>
-
         <div class="auth-card">
-            <h2 id="auth-mode-title">Iniciar Sesión</h2>
-            
-            <div class="input-group">
-                <label for="auth-email">Correo Electrónico</label>
-                <input type="email" id="auth-email" placeholder="usuario@correo.com" autocomplete="email">
-            </div>
-
-            <div class="input-group">
-                <label for="auth-password">Contraseña</label>
-                <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
-            </div>
-
-            <div class="error-msg" id="auth-error"></div>
-
-            <button class="auth-btn" id="auth-submit-btn">Entrar</button>
-
-            <div class="auth-divider">o</div>
-
-            <button class="google-btn" id="google-login-btn">
-                <svg class="google-icon" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.16 21.31 7.22 24 12 24z"/>
-                    <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.16 2.69 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
+            <!-- Panel Izquierdo: Branding / Libro -->
+            <div class="auth-left-pane">
+                <svg class="brand-svg-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
-                Continuar con Google
-            </button>
+                <h1 class="game-title">NODO<span>CERO</span></h1>
+                <p class="auth-left-desc">Plataforma de juego 2D</p>
+            </div>
 
-            <button class="toggle-auth" id="auth-toggle-btn">¿No tienes cuenta? Crear cuenta</button>
+            <!-- Panel Derecho: Formulario -->
+            <div class="auth-right-pane">
+                <h2 id="auth-mode-title">Iniciar Sesión</h2>
+                
+                <div class="auth-form-group">
+                    <div class="input-group">
+                        <label for="auth-email">Correo Electrónico</label>
+                        <input type="email" id="auth-email" placeholder="usuario@correo.com" autocomplete="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="auth-password">Contraseña</label>
+                        <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                </div>
+
+                <div class="error-msg" id="auth-error"></div>
+
+                <button class="auth-btn" id="auth-submit-btn">Entrar</button>
+
+                <button class="google-btn" id="google-login-btn">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.16 21.31 7.22 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.16 2.69 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                    </svg>
+                    Google
+                </button>
+
+                <button class="toggle-auth" id="auth-toggle-btn">¿No tienes cuenta? Crear cuenta</button>
+            </div>
         </div>
     </div>
 
@@ -67,7 +71,7 @@
     
     <!-- Botón de Configuración con SVG de Engranaje -->
     <button class="settings-btn" id="settings-open-btn" aria-label="Configuración">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>

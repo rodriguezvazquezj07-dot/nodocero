@@ -1,20 +1,18 @@
 /* ==========================================
-   Nodocero 2D - Responsividad Absoluta y Escala Fluida
+   Nodocero 2D - Estilos Profesionales Minimalistas (Sin Neón)
    ========================================== */
 
 :root {
-    --bg-primary: #08080c;
-    --bg-surface: #12121a;
-    --bg-surface-hover: #1a1a26;
-    --accent-cyan: #00f0ff;
-    --accent-cyan-glow: rgba(0, 240, 255, 0.25);
-    --accent-magenta: #ff0055;
-    --accent-magenta-glow: rgba(255, 0, 85, 0.25);
-    --text-main: #f0f0f5;
-    --text-muted: #8b8b9e;
-    --border-color: #262638;
-    --border-focus: #00f0ff;
-    --error-color: #ff3366;
+    --bg-primary: #0a0b0d;
+    --bg-surface: #14161c;
+    --bg-surface-hover: #1c1f28;
+    --border-color: #262a35;
+    --border-focus: #ffffff;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --btn-primary: #f8fafc;
+    --btn-primary-text: #0a0b0d;
+    --error-color: #ef4444;
     --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 }
@@ -37,11 +35,11 @@ body, html {
     background-color: var(--bg-primary);
     color: var(--text-main);
     font-family: var(--font-stack);
-    font-size: clamp(11px, 1.2vw, 15px);
+    font-size: clamp(11px, 1.2vw, 14px);
 }
 
 /* ==========================================
-   Pantalla de Login / Autenticación (Fluida)
+   Pantalla de Login / Auth (Panel Dividido en 2)
    ========================================== */
 #login-screen {
     position: absolute;
@@ -51,191 +49,183 @@ body, html {
     height: 100vh;
     height: 100dvh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at center, #141422 0%, var(--bg-primary) 100%);
+    background-color: var(--bg-primary);
     z-index: 10;
-    padding: clamp(8px, 2vh, 20px);
+    padding: clamp(12px, 3vh, 24px);
     overflow: hidden;
 }
 
-.game-brand {
-    text-align: center;
-    margin-bottom: clamp(6px, 1.5vh, 18px);
+.auth-card {
+    width: min(92vw, 720px);
+    height: min(85dvh, 440px);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+/* Panel Izquierdo: Branding / Libro */
+.auth-left-pane {
+    background: #0e1015;
+    border-right: 1px solid var(--border-color);
+    padding: clamp(16px, 3vh, 32px);
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    gap: clamp(4px, 1vh, 10px);
+    text-align: center;
+    gap: clamp(12px, 2vh, 20px);
 }
 
 .brand-svg-logo {
-    width: clamp(28px, 6vh, 52px);
-    height: clamp(28px, 6vh, 52px);
-    filter: drop-shadow(0 0 8px var(--accent-cyan-glow));
+    width: clamp(36px, 8vh, 64px);
+    height: clamp(36px, 8vh, 64px);
+    stroke: var(--text-main);
 }
 
 .game-title {
-    font-size: clamp(1.2rem, 3.5vw, 2.4rem);
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
     font-weight: 800;
-    letter-spacing: clamp(1px, 0.3vw, 4px);
+    letter-spacing: 3px;
     color: var(--text-main);
     text-transform: uppercase;
 }
 
 .game-title span {
-    color: var(--accent-cyan);
-    text-shadow: 0 0 10px var(--accent-cyan-glow);
+    color: var(--text-muted);
 }
 
-.auth-card {
-    width: min(92vw, 420px);
-    max-height: 90dvh;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: clamp(8px, 1.5vw, 14px);
-    padding: clamp(10px, 2.5vh, 24px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+.auth-left-desc {
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 240px;
+}
+
+/* Panel Derecho: Formulario */
+.auth-right-pane {
+    padding: clamp(16px, 3vh, 32px);
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    gap: clamp(6px, 1.2vh, 14px);
+    justify-content: space-between;
     overflow: hidden;
 }
 
-.auth-card h2 {
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
+.auth-right-pane h2 {
+    font-size: clamp(1rem, 2vw, 1.25rem);
     font-weight: 600;
     color: var(--text-main);
-    text-align: center;
+    margin-bottom: 4px;
+}
+
+.auth-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.5vh, 14px);
+    flex-grow: 1;
+    justify-content: center;
 }
 
 .input-group {
     display: flex;
     flex-direction: column;
-    gap: clamp(2px, 0.5vh, 6px);
+    gap: 4px;
 }
 
 .input-group label {
-    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    font-size: clamp(0.7rem, 1.1vw, 0.78rem);
     font-weight: 500;
     color: var(--text-muted);
 }
 
 .input-group input {
     width: 100%;
-    padding: clamp(6px, 1.2vh, 12px) clamp(8px, 1.5vw, 14px);
+    padding: clamp(8px, 1.2vh, 10px) clamp(10px, 1.5vw, 12px);
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    border-radius: clamp(4px, 0.8vw, 8px);
+    border-radius: 6px;
     color: var(--text-main);
-    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
 }
 
 .input-group input:focus {
     border-color: var(--border-focus);
-    box-shadow: 0 0 0 2px var(--accent-cyan-glow);
 }
 
 .auth-btn {
     width: 100%;
-    padding: clamp(8px, 1.5vh, 12px);
-    background: var(--accent-cyan);
-    color: var(--bg-primary);
+    padding: clamp(8px, 1.5vh, 11px);
+    background: var(--btn-primary);
+    color: var(--btn-primary-text);
     border: none;
-    border-radius: clamp(4px, 0.8vw, 8px);
-    font-size: clamp(0.8rem, 1.5vw, 1rem);
-    font-weight: 700;
+    border-radius: 6px;
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    transition: opacity 0.2s;
 }
 
 .auth-btn:hover {
     opacity: 0.9;
 }
 
-.auth-btn:active {
-    transform: scale(0.98);
-}
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: clamp(0.65rem, 1vw, 0.75rem);
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: '';
-    flex: 1;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.auth-divider::before {
-    margin-right: 8px;
-}
-
-.auth-divider::after {
-    margin-left: 8px;
-}
-
 .google-btn {
     width: 100%;
-    padding: clamp(8px, 1.5vh, 12px);
+    padding: clamp(8px, 1.5vh, 11px);
     background: var(--bg-surface-hover);
     color: var(--text-main);
     border: 1px solid var(--border-color);
-    border-radius: clamp(4px, 0.8vw, 8px);
-    font-size: clamp(0.75rem, 1.4vw, 0.9rem);
-    font-weight: 600;
+    border-radius: 6px;
+    font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+    font-weight: 500;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(6px, 1vw, 10px);
-    transition: background 0.2s, border-color 0.2s;
+    gap: 8px;
+    transition: border-color 0.2s;
 }
 
 .google-btn:hover {
-    background: #1e1e2d;
     border-color: var(--text-muted);
 }
 
 .google-icon {
-    width: clamp(14px, 2vh, 18px);
-    height: clamp(14px, 2vh, 18px);
+    width: clamp(14px, 2vh, 16px);
+    height: clamp(14px, 2vh, 16px);
 }
 
 .toggle-auth {
     background: transparent;
     border: none;
     color: var(--text-muted);
-    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    font-size: clamp(0.7rem, 1.1vw, 0.8rem);
     cursor: pointer;
     text-align: center;
     transition: color 0.2s;
+    margin-top: 4px;
 }
 
 .toggle-auth:hover {
-    color: var(--accent-cyan);
+    color: var(--text-main);
 }
 
 .error-msg {
     color: var(--error-color);
-    font-size: clamp(0.7rem, 1.1vw, 0.8rem);
-    min-height: 12px;
+    font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+    min-height: 14px;
     font-weight: 500;
-    text-align: center;
 }
 
 /* ==========================================
-   Panel de Juego (Post-login Fluido)
+   Panel de Juego (Post-login)
    ========================================== */
 #game-dashboard {
     position: absolute;
@@ -250,7 +240,7 @@ body, html {
     align-items: center;
     background: var(--bg-primary);
     z-index: 9;
-    padding: clamp(10px, 2vh, 24px);
+    padding: 20px;
     text-align: center;
     overflow: hidden;
 }
@@ -258,29 +248,28 @@ body, html {
 .dashboard-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: clamp(8px, 1.5vw, 14px);
-    padding: clamp(16px, 3vh, 32px);
-    max-width: 400px;
-    width: min(92vw, 400px);
+    border-radius: 12px;
+    padding: clamp(20px, 3vh, 32px);
+    width: min(90vw, 380px);
     display: flex;
     flex-direction: column;
-    gap: clamp(10px, 2vh, 18px);
+    gap: 16px;
     align-items: center;
 }
 
 .dashboard-title {
-    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-    font-weight: 700;
-    color: var(--accent-cyan);
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    color: var(--text-main);
 }
 
 .user-email-badge {
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    padding: clamp(6px, 1.2vh, 10px) clamp(10px, 1.5vw, 16px);
+    padding: 8px 12px;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
     color: var(--text-muted);
     word-break: break-all;
     max-width: 100%;
@@ -288,19 +277,19 @@ body, html {
 
 .logout-btn {
     background: transparent;
-    color: var(--accent-magenta);
-    border: 1px solid var(--accent-magenta);
-    padding: clamp(8px, 1.5vh, 12px) clamp(16px, 2vw, 24px);
-    border-radius: clamp(4px, 0.8vw, 8px);
-    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    padding: 10px 20px;
+    border-radius: 6px;
     font-weight: 600;
+    font-size: clamp(0.8rem, 1.3vw, 0.9rem);
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
     width: 100%;
 }
 
 .logout-btn:hover {
-    background: var(--accent-magenta);
+    background: var(--error-color);
     color: var(--text-main);
 }
 
@@ -309,10 +298,10 @@ body, html {
    ========================================== */
 .version-label {
     position: fixed;
-    bottom: clamp(6px, 1.5vh, 14px);
-    left: clamp(10px, 2vw, 18px);
+    bottom: 12px;
+    left: 16px;
     font-family: var(--font-mono);
-    font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+    font-size: 0.75rem;
     color: var(--text-muted);
     z-index: 20;
     pointer-events: none;
@@ -320,35 +309,35 @@ body, html {
 
 .settings-btn {
     position: fixed;
-    bottom: clamp(6px, 1.5vh, 14px);
-    right: clamp(10px, 2vw, 18px);
+    bottom: 12px;
+    right: 16px;
     background: var(--bg-surface);
     color: var(--text-main);
     border: 1px solid var(--border-color);
-    width: clamp(34px, 7vh, 44px);
-    height: clamp(34px, 7vh, 44px);
-    border-radius: clamp(6px, 1vw, 10px);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 20;
-    transition: background 0.2s, border-color 0.2s;
+    transition: border-color 0.2s;
 }
 
 .settings-btn:hover {
-    background: var(--bg-surface-hover);
     border-color: var(--text-muted);
 }
 
 .settings-btn svg {
-    width: clamp(16px, 3vh, 22px);
-    height: clamp(16px, 3vh, 22px);
-    fill: var(--text-main);
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-main);
+    fill: none;
 }
 
 /* ==========================================
-   Modal de Configuración (Fluido)
+   Modal de Configuración
    ========================================== */
 #settings-modal {
     position: fixed;
@@ -357,7 +346,7 @@ body, html {
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background: rgba(8, 8, 12, 0.85);
+    background: rgba(10, 11, 13, 0.8);
     backdrop-filter: blur(4px);
     display: none;
     justify-content: center;
@@ -369,16 +358,16 @@ body, html {
 .settings-content {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: clamp(8px, 1.5vw, 12px);
-    padding: clamp(16px, 3vh, 24px);
-    width: min(90vw, 340px);
+    border-radius: 10px;
+    padding: 24px;
+    width: min(90vw, 320px);
     display: flex;
     flex-direction: column;
-    gap: clamp(12px, 2vh, 20px);
+    gap: 16px;
 }
 
 .settings-header h3 {
-    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    font-size: 1rem;
     font-weight: 600;
     color: var(--text-main);
 }
@@ -387,14 +376,14 @@ body, html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-size: 0.85rem;
     color: var(--text-muted);
 }
 
 .settings-option input[type="checkbox"] {
-    width: clamp(14px, 2.5vh, 18px);
-    height: clamp(14px, 2.5vh, 18px);
-    accent-color: var(--accent-cyan);
+    width: 16px;
+    height: 16px;
+    accent-color: var(--text-main);
     cursor: pointer;
 }
 
@@ -402,15 +391,14 @@ body, html {
     background: var(--bg-surface-hover);
     color: var(--text-main);
     border: 1px solid var(--border-color);
-    padding: clamp(8px, 1.5vh, 12px);
-    border-radius: clamp(4px, 0.8vw, 8px);
-    font-size: clamp(0.8rem, 1.4vh, 0.95rem);
+    padding: 8px;
+    border-radius: 6px;
     font-weight: 600;
     cursor: pointer;
 }
 
 /* ==========================================
-   Overlay de Orientación Vertical (Fluido)
+   Overlay de Orientación Vertical
    ========================================== */
 #orientation-overlay {
     position: fixed;
@@ -425,27 +413,27 @@ body, html {
     justify-content: center;
     align-items: center;
     z-index: 9999;
-    padding: clamp(16px, 3vh, 32px);
+    padding: 24px;
     text-align: center;
     overflow: hidden;
 }
 
 .rotate-svg-icon {
-    width: clamp(48px, 10vh, 72px);
-    height: clamp(48px, 10vh, 72px);
-    stroke: var(--accent-magenta);
+    width: 56px;
+    height: 56px;
+    stroke: var(--text-muted);
     fill: none;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    margin-bottom: clamp(12px, 2.5vh, 24px);
+    margin-bottom: 16px;
 }
 
 .rotate-text {
-    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    font-size: 0.95rem;
     font-weight: 500;
-    color: var(--accent-magenta);
-    max-width: 280px;
+    color: var(--text-muted);
+    max-width: 260px;
     line-height: 1.5;
 }
 
