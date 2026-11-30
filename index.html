@@ -3,295 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>NodoCero - Login</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: monospace, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body, html {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #0f0f13;
-            color: #ffffff;
-            font-size: 14px;
-        }
-
-        /* Contenedor Principal / Login Screen */
-        #login-screen {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f0f13;
-            z-index: 10;
-            padding: 10px;
-        }
-
-        .game-title {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #ffffff;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .auth-container {
-            width: 100%;
-            max-width: 320px;
-            background: #1a1a22;
-            border: 2px solid #333344;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .auth-container h2 {
-            font-size: 1.1rem;
-            text-align: center;
-            color: #00ffcc;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .input-group label {
-            font-size: 0.8rem;
-            color: #aaaaaa;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 10px;
-            background: #0f0f13;
-            border: 1px solid #444455;
-            color: #ffffff;
-            font-size: 1rem;
-            border-radius: 0;
-            outline: none;
-        }
-
-        .input-group input:focus {
-            border-color: #00ffcc;
-        }
-
-        .auth-btn {
-            background: #00ffcc;
-            color: #0f0f13;
-            border: none;
-            padding: 12px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            margin-top: 4px;
-        }
-
-        .auth-btn:active {
-            background: #00cca3;
-        }
-
-        .toggle-auth {
-            background: transparent;
-            border: none;
-            color: #8888aa;
-            font-size: 0.8rem;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: underline;
-            margin-top: 4px;
-        }
-
-        .error-msg {
-            color: #ff4466;
-            font-size: 0.8rem;
-            text-align: center;
-            min-height: 16px;
-        }
-
-        /* Panel de Juego (Oculto hasta iniciar sesión) */
-        #game-dashboard {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #0f0f13;
-            z-index: 9;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .dashboard-title {
-            font-size: 1.5rem;
-            color: #00ffcc;
-            margin-bottom: 10px;
-        }
-
-        .logout-btn {
-            background: #ff4466;
-            color: #ffffff;
-            border: none;
-            padding: 10px 20px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        /* Versión en esquina inferior izquierda */
-        .version-label {
-            position: fixed;
-            bottom: 8px;
-            left: 10px;
-            font-size: 0.75rem;
-            color: #666688;
-            z-index: 20;
-            pointer-events: none;
-        }
-
-        /* Botón de Configuración en esquina inferior derecha */
-        .settings-btn {
-            position: fixed;
-            bottom: 8px;
-            right: 10px;
-            background: #222233;
-            color: #ffffff;
-            border: 1px solid #444455;
-            padding: 8px 12px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            z-index: 20;
-        }
-
-        .settings-btn:active {
-            background: #333344;
-        }
-
-        /* Modal de Configuración */
-        #settings-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-        }
-
-        .settings-content {
-            background: #1a1a22;
-            border: 2px solid #333344;
-            padding: 20px;
-            width: 90%;
-            max-width: 300px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .settings-content h3 {
-            color: #00ffcc;
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        .close-settings {
-            background: #444455;
-            color: #fff;
-            border: none;
-            padding: 8px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        /* Overlay de Orientación Vertical (Sin animaciones) */
-        #orientation-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #0f0f13;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .rotate-box {
-            width: 60px;
-            height: 90px;
-            border: 3px solid #ff4466;
-            margin-bottom: 20px;
-        }
-
-        .rotate-text {
-            font-size: 1rem;
-            color: #ff4466;
-            max-width: 280px;
-            line-height: 1.4;
-        }
-
-        @media screen and (orientation: portrait) {
-            #orientation-overlay {
-                display: flex;
-            }
-        }
-    </style>
+    <title>NodoCero - Acceso</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Pantalla de Login / Auth -->
     <div id="login-screen">
-        <h1 class="game-title">NODOCERO</h1>
-        <div class="auth-container">
+        <div class="game-brand">
+            <h1 class="game-title">NODO<span>CERO</span></h1>
+            <p class="game-tagline">Sistema de Acceso 2D</p>
+        </div>
+
+        <div class="auth-card">
             <h2 id="auth-mode-title">Iniciar Sesión</h2>
+            
             <div class="input-group">
                 <label for="auth-email">Correo Electrónico</label>
                 <input type="email" id="auth-email" placeholder="usuario@correo.com" autocomplete="email">
             </div>
+
             <div class="input-group">
                 <label for="auth-password">Contraseña</label>
-                <input type="password" id="auth-password" placeholder="********" autocomplete="current-password">
+                <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
             </div>
+
             <div class="error-msg" id="auth-error"></div>
+
             <button class="auth-btn" id="auth-submit-btn">Entrar</button>
+
+            <div class="auth-divider">o</div>
+
+            <button class="google-btn" id="google-login-btn">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.16 21.31 7.22 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.16 2.69 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                </svg>
+                Continuar con Google
+            </button>
+
             <button class="toggle-auth" id="auth-toggle-btn">¿No tienes cuenta? Crear cuenta</button>
         </div>
     </div>
 
     <!-- Panel de Juego (Post-login) -->
     <div id="game-dashboard">
-        <h2 class="dashboard-title">Bienvenido a NodoCero</h2>
-        <p id="user-display-email" style="color: #aaa; font-size: 0.9rem;"></p>
-        <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+        <div class="dashboard-card">
+            <h2 class="dashboard-title">NodoCero Conectado</h2>
+            <div class="user-email-badge" id="user-display-email"></div>
+            <button class="logout-btn" id="logout-btn">Cerrar Sesión</button>
+        </div>
     </div>
 
     <!-- Elementos Fijos: Versión y Configuración -->
@@ -301,9 +64,11 @@
     <!-- Modal de Configuración -->
     <div id="settings-modal">
         <div class="settings-content">
-            <h3>Configuración</h3>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
-                <span>Audio</span>
+            <div class="settings-header">
+                <h3>Configuración</h3>
+            </div>
+            <div class="settings-option">
+                <span>Audio General</span>
                 <input type="checkbox" id="setting-audio" checked>
             </div>
             <button class="close-settings" id="settings-close-btn">Cerrar</button>
@@ -312,8 +77,8 @@
 
     <!-- Overlay de Orientación Vertical -->
     <div id="orientation-overlay">
-        <div class="rotate-box"></div>
-        <div class="rotate-text">Gira tu dispositivo a posición horizontal para jugar.</div>
+        <div class="rotate-icon-box"></div>
+        <div class="rotate-text">Gira tu dispositivo a posición horizontal para continuar.</div>
     </div>
 
     <!-- Firebase SDK e Inicialización -->
@@ -324,6 +89,8 @@
             getAuth, 
             signInWithEmailAndPassword, 
             createUserWithEmailAndPassword, 
+            signInWithPopup,
+            GoogleAuthProvider,
             onAuthStateChanged, 
             signOut 
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -341,14 +108,15 @@
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
         const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
 
-        // Control de Estado de Auth UI
         let isSignUpMode = false;
 
         const authModeTitle = document.getElementById('auth-mode-title');
         const authEmailInput = document.getElementById('auth-email');
         const authPasswordInput = document.getElementById('auth-password');
         const authSubmitBtn = document.getElementById('auth-submit-btn');
+        const googleLoginBtn = document.getElementById('google-login-btn');
         const authToggleBtn = document.getElementById('auth-toggle-btn');
         const authError = document.getElementById('auth-error');
 
@@ -357,7 +125,7 @@
         const userDisplayEmail = document.getElementById('user-display-email');
         const logoutBtn = document.getElementById('logout-btn');
 
-        // Alternar entre Iniciar Sesión y Crear Cuenta
+        // Alternar modo Login / Registro
         authToggleBtn.addEventListener('click', () => {
             isSignUpMode = !isSignUpMode;
             authError.textContent = '';
@@ -372,7 +140,7 @@
             }
         });
 
-        // Manejo de Autenticación con Firebase
+        // Autenticación por Correo y Contraseña
         authSubmitBtn.addEventListener('click', async () => {
             const email = authEmailInput.value.trim();
             const password = authPasswordInput.value;
@@ -412,12 +180,24 @@
             }
         });
 
+        // Autenticación con Google
+        googleLoginBtn.addEventListener('click', async () => {
+            authError.textContent = '';
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (error) {
+                if (error.code !== 'auth/popup-closed-by-user') {
+                    authError.textContent = error.message;
+                }
+            }
+        });
+
         // Observador de Estado de Sesión
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 loginScreen.style.display = 'none';
                 gameDashboard.style.display = 'flex';
-                userDisplayEmail.textContent = user.email;
+                userDisplayEmail.textContent = user.email || user.displayName || 'Usuario autenticado';
             } else {
                 loginScreen.style.display = 'flex';
                 gameDashboard.style.display = 'none';
@@ -436,7 +216,7 @@
             }
         });
 
-        // Control Modal Configuración
+        // Modal de Configuración
         const settingsOpenBtn = document.getElementById('settings-open-btn');
         const settingsCloseBtn = document.getElementById('settings-close-btn');
         const settingsModal = document.getElementById('settings-modal');
