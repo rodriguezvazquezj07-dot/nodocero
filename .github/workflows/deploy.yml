@@ -27,7 +27,11 @@ jobs:
       - name: Prepare Static Files
         run: |
           mkdir -p public
-          cp -L index.html style.css logo.png CNAME public/
+          for f in index.html style.css logo.png CNAME; do
+            if [ -f "$f" ]; then
+              cat "$f" > "public/$f"
+            fi
+          done
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
