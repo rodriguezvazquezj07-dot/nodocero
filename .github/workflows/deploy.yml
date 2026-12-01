@@ -13,9 +13,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Prepare Static Files
+        run: |
+          mkdir -p public
+          for f in index.html style.css app.js logo.png CNAME; do
+            if [ -f "$f" ]; then
+              cat "$f" > "public/$f"
+            fi
+          done
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: .
+          publish_dir: ./public
           force_orphan: true
