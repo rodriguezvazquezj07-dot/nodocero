@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NodoCero</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pantalla de Login / Auth (Panel Dividido en 2) -->
+    <div id="login-screen">
+        <div class="auth-card">
+            <!-- Panel Izquierdo: Branding / Libro -->
+            <div class="auth-left-pane">
+                <img src="logo.png" alt="NodoCero Logo" class="brand-svg-logo">
+                <h1 class="game-title">NODO<span>CERO</span></h1>
+                <p class="auth-left-desc">Plataforma de juego 2D</p>
+            </div>
+
+            <!-- Panel Derecho: Formulario -->
+            <div class="auth-right-pane">
+                <h2 id="auth-mode-title">Iniciar Sesión</h2>
+                
+                <div class="auth-form-group">
+                    <div class="input-group">
+                        <label for="auth-email">Correo Electrónico</label>
+                        <input type="email" id="auth-email" placeholder="usuario@correo.com" autocomplete="email">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="auth-password">Contraseña</label>
+                        <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
+                    </div>
+
+                    <div class="settings-option" id="remember-me-container" style="font-size: 0.75rem; margin-top: 2px;">
+                        <span style="color: var(--text-muted);">Recordar sesión</span>
+                        <input type="checkbox" id="remember-me-checkbox" checked>
+                    </div>
+                </div>
+
+                <div class="error-msg" id="auth-error"></div>
+
+                <button class="auth-btn" id="auth-submit-btn">Entrar</button>
+
+                <div class="auth-divider">o</div>
+
+                <button class="google-btn" id="google-login-btn">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.16 21.31 7.22 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.16 2.69 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
+                    </svg>
+                    Google
+                </button>
+
+                <button class="toggle-auth" id="auth-toggle-btn">¿No tienes cuenta? Crear cuenta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Juego / Gestión de Salas P2P -->
+    <div id="game-dashboard">
+        <div class="dashboard-card" style="display: block; position: relative; overflow: hidden;">
+            
+            <!-- Vista 1: Menú Principal de Salas -->
+            <div id="room-menu-view" class="room-view active" style="height: 100%;">
+                <div style="display: flex; flex-direction: column; gap: 8px; text-align: left;">
+                    <h2 class="dashboard-title" style="text-align: left;">Multijugador P2P</h2>
+                    <div class="user-email-badge" id="user-display-email" style="display: inline-block; width: fit-content;"></div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; margin: auto 0;">
+                    <button class="action-btn" id="create-room-btn">Crear Sala</button>
+                    <button class="action-btn secondary-btn" id="join-room-menu-btn">Unirse a una Sala</button>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="logout-btn" id="logout-btn" style="width: auto; padding: 8px 16px;">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <!-- Vista 2: Unirse a Sala (Por ID) -->
+            <div id="room-join-view" class="room-view" style="height: 100%;">
+                <div style="text-align: left;">
+                    <h2 class="dashboard-title" style="text-align: left;">Unirse a Sala</h2>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Introduce el ID de la sala proporcionado por el Host.</p>
+                </div>
+
+                <div class="input-group" style="text-align: left; margin: auto 0;">
+                    <label for="room-id-input">ID de Sala</label>
+                    <input type="text" id="room-id-input" placeholder="Ej. A4F9K2" style="text-transform: uppercase;" maxlength="6">
+                    <div class="error-msg" id="room-join-error" style="text-align: left;"></div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="action-btn secondary-btn" id="room-join-back-btn">Volver</button>
+                    <button class="action-btn" id="room-connect-btn">Conectarse</button>
+                </div>
+            </div>
+
+            <!-- Vista 3: Lobby Activo de la Sala -->
+            <div id="room-lobby-view" class="room-view" style="height: 100%;">
+                <div style="display: flex; justify-content: space-between; align-items: center; text-align: left;">
+                    <div>
+                        <h2 class="dashboard-title" style="text-align: left;">Sala Activa P2P</h2>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);" id="room-role-indicator">Rol: Jugador</p>
+                    </div>
+                    <div class="room-id-badge" id="active-room-id">------</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px; text-align: left; margin: 10px 0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+                        <span>Jugadores Conectados</span>
+                        <span id="player-count">1 / 10</span>
+                    </div>
+                    <div class="players-list" id="players-container">
+                        <!-- Lista dinámica de jugadores -->
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <button class="action-btn danger-btn" id="room-leave-btn" style="width: auto; padding: 8px 16px;">Salir de la Sala</button>
+                    <button class="action-btn" id="room-start-btn" style="width: auto; padding: 8px 24px; display: none;">Iniciar Juego</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Elementos Fijos: Versión y Configuración -->
+    <div class="version-label">v1.0.0</div>
+    
+    <!-- Botón de Configuración con SVG de Engranaje -->
+    <button class="settings-btn" id="settings-open-btn" aria-label="Configuración">
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+    </button>
+
+    <!-- Modal de Configuración -->
+    <div id="settings-modal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h3>Configuración</h3>
+            </div>
+            <div class="settings-option">
+                <span>Audio General</span>
+                <input type="checkbox" id="setting-audio" checked>
+            </div>
+            <button class="close-settings" id="settings-close-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Overlay de Orientación Vertical -->
+    <div id="orientation-overlay">
+        <svg class="rotate-svg-icon" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" transform="rotate(90 12 12)"/>
+            <path d="M16 8l4 4-4 4"/>
+            <path d="M20 12H10"/>
+        </svg>
+        <div class="rotate-text">Gira tu dispositivo a posición horizontal para continuar.</div>
+    </div>
+
+    <!-- Script Principal Modular -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

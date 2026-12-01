@@ -1,0 +1,479 @@
+/* ==========================================
+   Nodocero 2D - Estilos de Salas y Multijugador P2P
+   ========================================== */
+
+:root {
+    --bg-primary: #0a0b0d;
+    --bg-surface: #14161c;
+    --bg-surface-hover: #1c1f28;
+    --border-color: #262a35;
+    --border-focus: #ffffff;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --btn-primary: #f8fafc;
+    --btn-primary-text: #0a0b0d;
+    --error-color: #ef4444;
+    --success-color: #22c55e;
+    --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-stack);
+    font-size: clamp(11px, 1.2vw, 14px);
+}
+
+/* ==========================================
+   Pantallas de Autenticación y Juego (Fijas)
+   ========================================== */
+#login-screen, #game-dashboard {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-primary);
+    z-index: 10;
+    padding: clamp(12px, 3vh, 24px);
+    overflow: hidden;
+}
+
+#game-dashboard {
+    z-index: 9;
+}
+
+.auth-card, .dashboard-card {
+    width: min(92vw, 720px);
+    height: min(85dvh, 460px);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+.dashboard-card {
+    width: min(92vw, 680px);
+    height: min(90dvh, 480px);
+}
+
+/* Panel Izquierdo */
+.auth-left-pane {
+    background: #0e1015;
+    border-right: 1px solid var(--border-color);
+    padding: clamp(16px, 3vh, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: clamp(12px, 2vh, 20px);
+}
+
+.brand-svg-logo {
+    width: clamp(36px, 8vh, 64px);
+    height: clamp(36px, 8vh, 64px);
+    stroke: var(--text-main);
+}
+
+.game-title {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+.game-title span {
+    color: var(--text-muted);
+}
+
+.auth-left-desc {
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    color: var(--text-muted);
+    line-height: 1.5;
+    max-width: 240px;
+}
+
+/* Panel Derecho */
+.auth-right-pane {
+    padding: clamp(16px, 3vh, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(6px, 1vh, 10px);
+    overflow: hidden;
+}
+
+.auth-right-pane h2 {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.auth-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.5vh, 14px);
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-group label {
+    font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.input-group input {
+    width: 100%;
+    padding: clamp(8px, 1.2vh, 10px) clamp(10px, 1.5vw, 12px);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--border-focus);
+}
+
+.auth-btn, .action-btn {
+    width: 100%;
+    padding: clamp(8px, 1.5vh, 11px);
+    background: var(--btn-primary);
+    color: var(--btn-primary-text);
+    border: none;
+    border-radius: 6px;
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.auth-btn:hover, .action-btn:hover {
+    opacity: 0.9;
+}
+
+.secondary-btn {
+    background: var(--bg-surface-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.secondary-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.danger-btn {
+    background: transparent;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+.danger-btn:hover {
+    background: var(--error-color);
+    color: var(--text-main);
+}
+
+.google-btn {
+    width: 100%;
+    padding: clamp(8px, 1.5vh, 11px);
+    background: var(--bg-surface-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: clamp(0.75rem, 1.3vw, 0.9rem);
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: border-color 0.2s;
+}
+
+.google-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.google-icon {
+    width: clamp(14px, 2vh, 16px);
+    height: clamp(14px, 2vh, 16px);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: clamp(0.65rem, 1vw, 0.75rem);
+    margin: 2px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.auth-divider::before {
+    margin-right: 8px;
+}
+
+.auth-divider::after {
+    margin-left: 8px;
+}
+
+.toggle-auth {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: clamp(0.7rem, 1.1vw, 0.8rem);
+    cursor: pointer;
+    text-align: center;
+    transition: color 0.2s;
+    margin-top: 4px;
+}
+
+.toggle-auth:hover {
+    color: var(--text-main);
+}
+
+.error-msg {
+    color: var(--error-color);
+    font-size: clamp(0.7rem, 1.1vw, 0.78rem);
+    min-height: 14px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   Secciones de Salas Multijugador
+   ========================================== */
+.room-view {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+}
+
+.room-view.active {
+    display: flex;
+}
+
+.room-id-badge {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+    color: var(--text-main);
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.players-list {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px;
+    max-height: 160px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.player-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+    padding: 6px 8px;
+    background: var(--bg-surface);
+    border-radius: 4px;
+}
+
+.player-item span.host-tag {
+    background: #1e3a8a;
+    color: #93c5fd;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   Elementos Fijos (Versión y Config)
+   ========================================== */
+.version-label {
+    position: fixed;
+    bottom: 12px;
+    left: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.settings-btn {
+    position: fixed;
+    bottom: 12px;
+    right: 16px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: border-color 0.2s;
+}
+
+.settings-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.settings-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-main);
+    fill: none;
+}
+
+/* ==========================================
+   Modal de Configuración y Orientación
+   ========================================== */
+#settings-modal, #orientation-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(10, 11, 13, 0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    overflow: hidden;
+}
+
+#orientation-overlay {
+    background-color: var(--bg-primary);
+    z-index: 9999;
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
+}
+
+.settings-content {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 24px;
+    width: min(90vw, 320px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.settings-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.settings-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.settings-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--text-main);
+    cursor: pointer;
+}
+
+.close-settings {
+    background: var(--bg-surface-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rotate-svg-icon {
+    width: 56px;
+    height: 56px;
+    stroke: var(--text-muted);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 16px;
+}
+
+.rotate-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    max-width: 260px;
+    line-height: 1.5;
+}
+
+@media screen and (orientation: portrait) {
+    #orientation-overlay {
+        display: flex;
+    }
+}
